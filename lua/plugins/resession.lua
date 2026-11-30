@@ -17,6 +17,7 @@ return {
 					-- Only load the session if nvim was started with no arguments OR with a directory as the first argument
 					if vim.fn.argc(-1) == 0 or (vim.fn.argc(-1) == 1 and vim.fn.isdirectory(first_arg) == 1) then
 						-- Save these to a different directory, so our manual sessions don't get polluted
+						-- ~/.local/share/nvim/dirsession
 						resession.load(vim.fn.getcwd(), { dir = "dirsession", silence_errors = true })
 					end
 				end,
