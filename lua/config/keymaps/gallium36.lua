@@ -33,30 +33,31 @@ map({ "n", "v" }, "<leader>x", '"+d', { desc = "Cut to system clipboard" })
 
 local nav_modes = { "n", "x", "o" }
 
--- 1. Core home-row navigation (h, a, e, i -> Left, Down, Up, Right)
+
 map(nav_modes, "h", "h", { desc = "Left" })
-map(nav_modes, "a", "j", { desc = "Down" })
-map(nav_modes, "e", "k", { desc = "Up" })
-map(nav_modes, "i", "l", { desc = "Right" })
-
--- Move to bottom of visible buffer (replaces built-in 'I' insert-at-BOL)
-map(nav_modes, "I", "L", { desc = "Bottom of visible buffer" })
-
--- Optional: Make wrapped-line movement natural (j/k -> gj/gk behavior on a/e)
 map({ "n", "x" }, "a", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true, desc = "Down" })
 map({ "n", "x" }, "e", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = "Up" })
+map("o", "a", "j", { desc = "Down" })
+map("o", "e", "k", { desc = "Up" })
+map(nav_modes, "i", "l", { desc = "Right" })
 
--- 2. Relocate displaced Insert, Append, and End-of-Word keys
--- Insert (was i / I) -> moved to l / L
-map("n", "l", "i", { desc = "Insert before cursor" })
-map({ "n", "x" }, "L", "I", { desc = "Insert at start of line" })
+-- Screen jumps: H = Top of screen, I = Bottom of screen (replaces built-in L)
+map(nav_modes, "H", "H", { desc = "Top of visible buffer" })
+map(nav_modes, "I", "L", { desc = "Bottom of visible buffer" })
 
--- Append (was a / A) -> moved to j / J
-map("n", "j", "a", { desc = "Append after cursor" })
-map({ "n", "x" }, "J", "A", { desc = "Append at end of line" })
+-- 2. Clustered Insert & Append on right inner index (j = Insert, k = Append)
+map("n", "j", "i", { desc = "Insert before cursor" })
+map({ "n", "x" }, "J", "I", { desc = "Insert at start of line" })
 
--- End of word (was e / E) -> moved to k / K (and ge / gE -> gk / gK)
-map(nav_modes, "k", "e", { desc = "End of word" })
-map(nav_modes, "K", "E", { desc = "End of WORD" })
-map(nav_modes, "gk", "ge", { desc = "Previous end of word" })
-map(nav_modes, "gK", "gE", { desc = "Previous end of WORD" })
+map("n", "k", "a", { desc = "Append after cursor" })
+map({ "n", "x" }, "K", "A", { desc = "Append at end of line" })
+
+-- 3. End of word moved to 'l' (keeps 'f' / 'F' character search intact)
+map(nav_modes, "l", "e", { desc = "End of word" })
+map(nav_modes, "L", "E", { desc = "End of WORD" })
+map(nav_modes, "gl", "ge", { desc = "Previous end of word" })
+map(nav_modes, "gL", "gE", { desc = "Previous end of WORD" })
+
+-- 4. Rebind displaced Join Lines (was J) and LSP Hover (was K)
+map("n", "<leader>j", "J", { desc = "Join lines" })
+map("n", "gh", vim.lsp.buf.hover, { desc = "LSP Hover docs" })
